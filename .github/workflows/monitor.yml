@@ -1,0 +1,17 @@
+name: TRF在庫監視
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # 5分おき（GitHub側の混雑で遅れることあり）
+  workflow_dispatch:         # 手動テスト用
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: 在庫チェック
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 check.py
